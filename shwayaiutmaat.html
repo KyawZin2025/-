@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="my">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ရွှေအိပ်မက် - ခရီးသွားဝန်ဆောင်မှု</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Padauk:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    /* Global Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Padauk', 'Segoe UI', system-ui, sans-serif;
+      line-height: 1.6;
+      color: #333;
+      background-color: #f8f9fa;
+    }
+
+    /* Header & Hero Styling */
+    header {
+      position: relative;
+      height: 100vh;
+      min-height: 650px;
+      background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.6)),
+        url('travelimages/background.jpg') center/cover no-repeat;
+      color: white;
+      display: flex;
+      flex-direction: column;
+    }
+
+    nav {
+      padding: 1.5rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(0, 0, 0, 0.4);
+      backdrop-filter: blur(4px);
+      position: fixed;
+      width: 100%;
+      z-index: 100;
+      transition: background 0.4s;
+    }
+
+    nav.scrolled {
+      background: rgba(0, 0, 0, 0.9);
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 800;
+      letter-spacing: -1px;
+    }
+
+    .logo span {
+      color: #ffca28;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      font-weight: 700;
+      transition: color 0.3s;
+      font-size: 1.1rem;
+    }
+
+    .nav-links a:hover {
+      color: #ffca28;
+    }
+
+    .hamburger {
+      display: none;
+      font-size: 2rem;
+      cursor: pointer;
+    }
+
+    /* Hero Section */
+    .hero {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 0 5%;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      margin-bottom: 1.2rem;
+      text-shadow: 0 4px 12px rgba(0, 0, 0, 0.7);
+      line-height: 1.4;
+    }
+
+    .hero p {
+      font-size: 1.3rem;
+      max-width: 700px;
+      margin-bottom: 2.5rem;
+      opacity: 0.95;
+    }
+
+    /* Search Box */
+    .search-box {
+      background: rgba(255, 255, 255, 0.95);
+      color: #333;
+      padding: 1.8rem 2.5rem;
+      border-radius: 16px;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.35);
+      width: 100%;
+      max-width: 950px;
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .search-box input,
+    .search-box select,
+    .search-box button {
+      padding: 0.9rem 1.3rem;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-family: 'Padauk', sans-serif;
+    }
+
+    .search-box input,
+    .search-box select {
+      flex: 1;
+      min-width: 180px;
+      background: #f1f3f5;
+    }
+
+    .search-box button {
+      background: #00695c;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s;
+      min-width: 160px;
+    }
+
+    .search-box button:hover {
+      background: #004d40;
+      transform: translateY(-2px);
+    }
+
+    /* Destinations Section */
+    .section-title {
+      text-align: center;
+      margin: 5rem 0 3rem;
+      font-size: 2.2rem;
+      color: #222;
+      font-weight: 700;
+    }
+
+    .destinations {
+      padding: 0 5%;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-bottom: 6rem;
+    }
+
+    .card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+      transition: transform 0.35s, box-shadow 0.35s;
+      background: white;
+    }
+
+    .card:hover {
+      transform: translateY(-12px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.22);
+    }
+
+    .card img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      transition: transform 0.6s;
+    }
+
+    .card:hover img {
+      transform: scale(1.08);
+    }
+
+    .card-content {
+      padding: 1.6rem;
+    }
+
+    .card h3 {
+      margin-bottom: 0.6rem;
+      font-size: 1.3rem;
+      font-weight: 700;
+    }
+
+    .location {
+      color: #666;
+      font-size: 0.95rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .price {
+      font-weight: 700;
+      color: #00695c;
+      font-size: 1.2rem;
+    }
+
+    /* Testimonials Section */
+    .testimonials {
+      background: #f1f3f5;
+      padding: 5rem 5%;
+    }
+
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .testimonial-card {
+      background: white;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+      text-align: center;
+    }
+
+    .testimonial-card i {
+      color: #ffca28;
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .testimonial-card p {
+      font-style: italic;
+      margin-bottom: 1rem;
+    }
+
+    .testimonial-card h4 {
+      font-size: 1.1rem;
+      color: #00695c;
+    }
+
+    /* Contact Section */
+    .contact {
+      padding: 5rem 5%;
+      background: white;
+    }
+
+    .contact-form {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .contact-form input,
+    .contact-form textarea,
+    .contact-form button {
+      width: 100%;
+      padding: 1rem;
+      margin-bottom: 1.5rem;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-family: 'Padauk', sans-serif;
+    }
+
+    .contact-form button {
+      background: #00695c;
+      color: white;
+      border: none;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .contact-form button:hover {
+      background: #004d40;
+    }
+
+    /* Newsletter Section */
+    .newsletter {
+      background: #00695c;
+      color: white;
+      padding: 3rem 5%;
+      text-align: center;
+    }
+
+    .newsletter h3 {
+      margin-bottom: 1.5rem;
+    }
+
+    .newsletter form {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .newsletter input {
+      padding: 0.8rem 1.2rem;
+      border: none;
+      border-radius: 8px;
+      width: 300px;
+    }
+
+    .newsletter button {
+      padding: 0.8rem 1.5rem;
+      background: #ffca28;
+      color: #333;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .newsletter button:hover {
+      background: #ffb300;
+    }
+
+    /* Search Results (Hidden by default) */
+    #search-results {
+      padding: 5rem 5%;
+      display: none;
+    }
+
+    #search-results .result-card {
+      background: white;
+      padding: 1.5rem;
+      border-radius: 12px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      margin-bottom: 2rem;
+    }
+
+    /* Footer Styling */
+    footer {
+      background: #1a1a1a;
+      color: #b0bec5;
+      padding-top: 4rem;
+      font-family: 'Padauk', sans-serif;
+    }
+
+    .footer-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 5%;
+      display: grid;
+      /* Responsive Grid with 4 Columns */
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2rem;
+    }
+
+    .footer-col h3 {
+      color: #fff;
+      font-size: 1.4rem;
+      margin-bottom: 1.5rem;
+      position: relative;
+      padding-bottom: 10px;
+    }
+
+    .footer-col h3::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 50px;
+      height: 2px;
+      background: #ffca28;
+    }
+
+    .footer-col p {
+      line-height: 1.8;
+      margin-bottom: 1rem;
+    }
+
+    .footer-col .logo {
+      margin-bottom: 1rem;
+      display: inline-block;
+    }
+
+    .footer-links-list {
+      list-style: none;
+    }
+
+    .footer-links-list li {
+      margin-bottom: 10px;
+    }
+
+    .footer-links-list a {
+      color: #b0bec5;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      display: inline-block;
+    }
+
+    .footer-links-list a:hover {
+      color: #ffca28;
+      padding-left: 8px;
+    }
+
+    .contact-info li {
+      display: flex;
+      align-items: flex-start;
+      margin-bottom: 15px;
+      list-style: none;
+    }
+
+    .contact-info i {
+      color: #ffca28;
+      margin-right: 12px;
+      margin-top: 5px;
+    }
+
+    /* Footer Bottom */
+    .footer-bottom {
+      background: #111;
+      padding: 1.5rem 5%;
+      margin-top: 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      border-top: 1px solid #333;
+    }
+
+    .footer-bottom p {
+      margin: 0;
+      font-size: 0.9rem;
+    }
+
+    .footer-social a {
+      color: #fff;
+      background: #333;
+      width: 35px;
+      height: 35px;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      border-radius: 50%;
+      margin-left: 10px;
+      transition: 0.3s;
+      text-decoration: none;
+    }
+
+    .footer-social a:hover {
+      background: #ffca28;
+      color: #111;
+      transform: translateY(-3px);
+    }
+
+    /* Responsive Media Queries (Mobile) */
+    @media (max-width: 768px) {
+      .hamburger {
+        display: block;
+      }
+
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: rgba(0, 0, 0, 0.9);
+        padding: 1rem 0;
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .nav-links li {
+        margin: 1rem 0;
+        text-align: center;
+      }
+
+      .search-box {
+        flex-direction: column;
+      }
+
+      .search-box button {
+        width: 100%;
+      }
+
+      .newsletter form {
+        flex-direction: column;
+      }
+
+      .newsletter input {
+        width: 100%;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+        gap: 1rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <nav id="navbar">
+      <div class="logo">ရွှေအိပ်<span>မက်</span></div>
+      <ul class="nav-links">
+        <li><a href="#">ပင်မစာမျက်နှာ</a></li>
+        <li><a href="#destinations">ခရီးစဉ်များ</a></li>
+        <li><a href="#promotions">ပရိုမိုးရှင်း</a></li>
+        <li><a href="#about">အကြောင်းအရာ</a></li>
+        <li><a href="#contact">ဆက်သွယ်ရန်</a></li>
+      </ul>
+      <div class="hamburger"><i class="fas fa-bars"></i></div>
+    </nav>
+    <div class="hero">
+      <h1>စိတ်ကူးထဲက အိပ်မက်ခရီးစဉ်များကို<br>လက်တွေ့အကောင်အထည်ဖော်လိုက်ပါ</h1>
+      <p>မြန်မာပြည်အနှံ့ လှပသောနေရာများနှင့် တန်ဖိုးရှိသော အမှတ်တရများကို ရရှိဖို့ "ရွှေအိပ်မက်" နဲ့ခရီးသွားစို့ ...</p>
+      <div class="search-box">
+        <input type="text" id="destination" placeholder="ဘယ်သွားချင်ပါသလဲ? (ဥပမာ - ပုဂံ၊ အင်းလေး)">
+        <select id="when">
+          <option value="">သွားရောက်မည့်လ?</option>
+          <option>ဇန်နဝါရီ</option>
+          <option>ဖေဖော်ဝါရီ</option>
+          <option>မတ်</option>
+          <option>သင်္ကြန်ကာလ</option>
+          <option>ခရီးသွားရာသီ</option>
+        </select>
+        <select id="travelers">
+          <option value="">လူဦးရေ</option>
+          <option>၁ ဦး</option>
+          <option>၂ ဦး</option>
+          <option>မိသားစု (၄ ဦး)</option>
+          <option>အဖွဲ့လိုက်</option>
+        </select>
+        <button id="search-btn">ခရီးစဉ်ရှာရန်</button>
+      </div>
+    </div>
+  </header>
+
+  <section id="search-results">
+    <h2 class="section-title">ရှာဖွေရလဒ်များ</h2>
+    <div id="results-container"></div>
+  </section>
+
+  <main id="destinations">
+    <h2 class="section-title">လူကြိုက်များသော ခရီးစဉ်များ</h2>
+    <div class="destinations">
+      <div class="card">
+        <img src="travelimages/ballonbagan.jpg" alt="Bagan">
+        <div class="card-content">
+          <h3>ပုဂံခရီးစဉ်</h3>
+          <div class="location"><i class="fas fa-map-marker-alt"></i> မန္တလေးတိုင်းဒေသကြီး</div>
+          <div class="price">၂၅၀,၀၀၀ ကျပ် မှစ၍</div>
+        </div>
+      </div>
+      <div class="card">
+        <img src="travelimages/ngapli beach.png" alt="Ngapali">
+        <div class="card-content">
+          <h3>ငပလီကမ်းခြေ</h3>
+          <div class="location"><i class="fas fa-map-marker-alt"></i> ရခိုင်ပြည်နယ်</div>
+          <div class="price">၄၀၀,၀၀၀ ကျပ် မှစ၍</div>
+        </div>
+      </div>
+      <div class="card">
+        <img src="travelimages/3inale.jpg" alt="Inle Lake">
+        <div class="card-content">
+          <h3>အင်းလေးရှိအထင်ကရနေရာများ</h3>
+          <div class="location"><i class="fas fa-map-marker-alt"></i> ရှမ်းပြည်နယ် (တောင်ပိုင်း)</div>
+          <div class="price">၃၀၀,၀၀၀ ကျပ် မှစ၍</div>
+        </div>
+      </div>
+      <div class="card">
+        <img src="travelimages/4pol.jpg" alt="Pyin Oo Lwin">
+        <div class="card-content">
+          <h3>ပြင်ဦးလွင် ရှိအထင်ကရနေရာများ</h3>
+          <div class="location"><i class="fas fa-map-marker-alt"></i> မန္တလေးတိုင်းဒေသကြီး</div>
+          <div class="price">၁၅၀,၀၀၀ ကျပ် မှစ၍</div>
+        </div>
+      </div>
+      <div class="card">
+        <img src="travelimages/4shwedagon.jpg" alt="Yangon">
+        <div class="card-content">
+          <h3>ရန်ကုန်ရှိ အထင်ကရနေရာများ</h3>
+          <div class="location"><i class="fas fa-map-marker-alt"></i> ရန်ကုန်တိုင်းဒေသကြီး</div>
+          <div class="price">၁၀၀,၀၀၀ ကျပ် မှစ၍</div>
+        </div>
+      </div>
+      <div class="card">
+        <img src="travelimages/nightview.jpg" alt="Mawlamyine">
+        <div class="card-content">
+          <h3>မော်လမြိုင်ရှိအထင်ကရနေရာများ</h3>
+          <div class="location"><i class="fas fa-map-marker-alt"></i> မွန်ပြည်နယ်</div>
+          <div class="price">၂၀၀,၀၀၀ ကျပ် မှစ၍</div>
+        </div>
+      </div>
+      <div class="card">
+        <img src="travelimages/1bago.jpg" alt="Mawlamyine">
+        <div class="card-content">
+          <h3>ပဲခူးရှိအထင်ကရနေရာများ</h3>
+          <div class="location"><i class="fas fa-map-marker-alt"></i> ပဲခူးတိုင်း</div>
+          <div class="price">၂၀၀,၀၀၀ ကျပ် မှစ၍</div>
+        </div>
+      </div>
+      <div class="card">
+        <img src="travelimages/2kayin.jpg" alt="Kayin">
+        <div class="card-content">
+          <h3>ကရင်ပြည်နယ်ရှိအထင်ကရနေရာများ</h3>
+          <div class="location"><i class="fas fa-map-marker-alt"></i> ကရင်ပြည်နယ်</div>
+          <div class="price">၂၅၀,၀၀၀ကျပ် မှစ၍</div>
+        </div>
+      </div>
+      <div class="card">
+        <img src="travelimages/1popa.jpg" alt="Kayin">
+        <div class="card-content">
+          <h3>ပုပ္ပားတောင်တက်ခရီးစဉ်</h3>
+          <div class="location"><i class="fas fa-map-marker-alt"></i> မန္တလေးတိုင်း</div>
+          <div class="price">၂၅၀,၀၀၀ကျပ် မှစ၍</div>
+        </div>
+      </div>
+       <div class="card">
+        <img src="travelimages/1kalaw.webp" alt="Kayin">
+        <div class="card-content">
+          <h3>ကလောခရီးစဉ်</h3>
+          <div class="location"><i class="fas fa-map-marker-alt"></i>ရှမ်းပြည်နယ်</div>
+          <div class="price">၃၅၀,၀၀၀ကျပ် မှစ၍</div>
+        </div>
+      </div>
+      <div class="card">
+        <img src="travelimages/0myeik.jpg" alt="Kayin">
+        <div class="card-content">
+          <h3>မြိတ် ကျွန်းစုခရီးစဉ်</h3>
+          <div class="location"><i class="fas fa-map-marker-alt"></i> တနင်္သာရီ</div>
+          <div class="price">၃၅၀,၀၀၀ကျပ် မှစ၍</div>
+        </div>
+      </div>
+      <div class="card">
+        <img src="travelimages/3mandalay.jpg" alt="Kayin">
+        <div class="card-content">
+          <h3>မန္တလေး ခရီးစဉ်</h3>
+          <div class="location"><i class="fas fa-map-marker-alt"></i> မန္တလေးတိုင်းဒေသကြီး</div>
+          <div class="price">၃၅၀,၀၀၀ကျပ် မှစ၍</div>
+        </div>
+      </div>
+  </main>
+
+  <section class="testimonials">
+    <h2 class="section-title">ခရီးသွားများ၏ သုံးသပ်ချက်များ</h2>
+    <div class="testimonial-grid">
+      <div class="testimonial-card">
+        <i class="fas fa-quote-left"></i>
+        <p>"ရွှေအိပ်မက်နဲ့ ခရီးထွက်ရတာ အရမ်းပျော်ဖို့ကောင်းပါတယ်။ နေရာတွေ ပြည့်စုံပြီး ၀န်ဆောင်မှုအပြည့်ရခဲ့ပါတယ်။ နောက်လည်းသူငယ်ချင်းတွေနဲ့ခရီးသွားဖို့ ရွေးချယ်ဖို့ ဆုံးဖြတ်လိုက်ပြီ။"</p>
+        <h4>မချယ်ရီ၊ ရန်ကုန်</h4>
+      </div>
+      <div class="testimonial-card">
+        <i class="fas fa-quote-left"></i>
+        <p>"ငပလီကမ်းခြေ ခရီးစဉ်က အလွန်တရာ တန်ဖိုးရှိပါတယ်။ အရင်ကသူငယ်ချင်းတွေ ညွှန်းတာကိုမယုံခဲ့ဘူးဗျာ,အခုမှပဲဝန်ဆောင်မှုက အရမ်းကောင်းတာ ကိုသိခဲ့ရတယ်။"</p>
+        <h4>ကိုဇော်ဇော်၊ မန္တလေး</h4>
+      </div>
+      <div class="testimonial-card">
+        <i class="fas fa-quote-left"></i>
+        <p>"အင်းလေးခရီးစဉ်က အရမ်းလှပြီး တကယ်ကိုမမေ့နိုင်စရာ။ အန်တီအတွက်ကတော့သွားခဲ့သမျှထဲမှာ အကျေနပ်ဆုံးပဲ။"</p>
+        <h4>ဒေါ်နန်းချယ်ရီ၊ ပဲခူး </h4>
+      </div>
+      <div class="testimonial-card">
+        <i class="fas fa-quote-left"></i>
+        <p>"ကျွန်တော်အတွက် ကရင်ပြည်နယ်ခရီးက တကယ်ကိုပျော်စရာကောင်းခဲ့တာဗျာ၊ပေးရတဲ့စျေးနဲ့ဝန်ဆောင်မှုအပြည့်ရတဲ့အတွက်ကျေနပ်တယ်"</p>
+        <h4>ဦးကောင်းဇော်၊ နေပြည်တော် </h4>
+      </div>
+      <div class="testimonial-card">
+        <i class="fas fa-quote-left"></i>
+        <p>"ညီမအတွက်က မြိတ်ခရီးစဉ်က တကယ်ကိုပျော်စရာကောင်းခဲ့ပါတယ်ရှင်၊နောက်ဆို သူငယ်ချင်းတွေနဲ့ တခြားနေရာတွေသွားဖို့စီစဉ်ထားပါပြီ"</p>
+        <h4>မခင်ဝင့်ဝါ၊ ကချင်ပြည်နယ် </h4>
+      </div>
+      <div class="testimonial-card">
+        <i class="fas fa-quote-left"></i>
+        <p>"ကျွန်တော်အတွက်က ပုပ္ပားတောင်တက်ခရီးစဉ်မှာတစ်ယာက်ထဲဆိုပေမဲ့ ရွှေအိပ်မက် ကိုယုံကြည်ပြီး လိုက်လာလူတွေနဲ့တွေ့ရတာအရမ်းအဆင်ပြေတယ်ဗျာ"</p>
+        <h4>ကိုအုပ်စိုးခန့်၊ မွန်ပြည်နယ် </h4>
+      </div>
+      <div class="testimonial-card">
+        <i class="fas fa-quote-left"></i>
+        <p>"ကလောခရီးစဉ်က ပင်ပန်းတာတော့အမှန်ပါပဲရှင်,ဒါပေမဲ့ ရွှေအိပ်မက် ကနေရေးစားရေးကို လိုလေးသေးမရှိအောင် ကူညီပေးလို့အရမ်းအဆင်ပြေသွားတာပါရှင့် "</p>
+        <h4>မသူသူဟန်ဦး၊ ရန်ကုန် </h4>
+      </div>
+      <div class="testimonial-card">
+        <i class="fas fa-quote-left"></i>
+        <p>"ပုဂံကို အရင်လာဖို့ဆိုပြီးအမြဲ စိတ်ကူးဖြစ်တယ်,မရောက်ဖြစ်တာ အခုမှပဲ‌ ရွှေအိပ်မက် နဲ့တွေ့ပြီး သွားတာအားလုံးအဆင်ပြေသွားပြီ"</p>
+        <h4>ကိုကျော်ဇင်၊ တောင်ကြီး </h4>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <h2 class="section-title">ခရီးစဉ်အသေးစိတ်အကြောင်းဆွေးနွေးရန်</h2>
+    <form class="contact-form">
+      <input type="text" placeholder="အမည်" required>
+      <input type="email" placeholder="ဖုန်းနံပါတ်" required>
+      <input type="text" placeholder="ဆွေးနွေးလို့သည်အကြာင်းအရာ" required>
+      <textarea placeholder="အသေးစိတ်အချက်" rows="6" required></textarea>
+      <button type="submit">ပို့ရန်</button>
+    </form>
+  </section>
+
+  <section class="newsletter">
+    <h3>နောက်ဆုံးပရိုမိုးရှင်းများကို ရယူပါ</h3>
+    <form>
+      <input type="email" placeholder="အီးမေးလ်လိပ်စာ ရိုက်ထည့်ပါ">
+      <button type="submit">ပရိုးမိုးရှင်းရယူရန်</button>
+    </form>
+  </section>
+
+  <footer>
+    <div class="footer-container">
+      <div class="footer-col">
+        <div class="logo" style="font-size:1.8rem; color:white;">
+          ရွှေအိပ်<span style="color:#ffca28;">မက်</span>
+        </div>
+        <p>
+          သင့်စိတ်ကူးထဲက အိပ်မက်ခရီးစဉ်များကို လက်တွေ့အကောင်အထည်ဖော်ပေးနေသော ယုံကြည်စိတ်ချရဆုံး ခရီးသွားဝန်ဆောင်မှုလုပ်ငန်း ဖြစ်ပါသည်။
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h3>အမြန်လင့်ခ်များ</h3>
+        <ul class="footer-links-list">
+          <li><a href="#">ပင်မစာမျက်နှာ</a></li>
+          <li><a href="#destinations">လူကြိုက်များသော ခရီးစဉ်များ</a></li>
+          <li><a href="#promotions">ပရိုမိုးရှင်း အစီအစဉ်များ</a></li>
+          <li><a href="#about">ကျွန်ုပ်တို့အကြောင်း</a></li>
+          <li><a href="#contact">ဆက်သွယ်ရန်</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>အကူအညီများ</h3>
+        <ul class="footer-links-list">
+          <li><a href="#">မေးလေ့ရှိသော မေးခွန်းများ (FAQ)</a></li>
+          <li><a href="#">စည်းကမ်းချက်နှင့် သတ်မှတ်ချက်များ</a></li>
+          <li><a href="#">ကိုယ်ရေးအချက်အလက် လုံခြုံမှု</a></li>
+          <li><a href="#">ငွေပေးချေမှု နည်းလမ်းများ</a></li>
+          <li><a href="#">ခရီးသွား အာမခံ</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>ဆက်သွယ်ရန်</h3>
+        <ul class="contact-info">
+          <li>
+            <i class="fas fa-map-marker-alt"></i>
+            <span>အမှတ် (၁၂၃)၊ ပြည်လမ်း၊ ကမာရွတ်မြို့နယ်၊ ရန်ကုန်မြို့။</span>
+          </li>
+          <li>
+            <i class="fas fa-phone-alt"></i>
+            <span>09-123456789, 01-234567</span>
+          </li>
+          <li>
+            <i class="fas fa-envelope"></i>
+            <span>info@shwayaiutmaat.com</span>
+          </li>
+          <li>
+            <i class="fas fa-clock"></i>
+            <span>မနက် ၉:၀၀ မှ ညနေ ၅:၀၀ (အများပြည်သူရုံးပိတ်ရက်မှလွဲ၍)</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2026 ရွှေအိပ်မက် ခရီးသွားဝန်ဆောင်မှု။ မူပိုင်ခွင့်ရယူထားပါသည်။</p>
+      <div class="footer-social">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+        <a href="#"><i class="fab fa-telegram"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Navbar scroll effect
+    window.addEventListener('scroll', () => {
+      const nav = document.getElementById('navbar');
+      if (window.scrollY > 100) {
+        nav.classList.add('scrolled');
+      } else {
+        nav.classList.remove('scrolled');
+      }
+    });
+
+    // Hamburger menu
+    const hamburger = document.querySelector('.hamburger');
+    const navLinks = document.querySelector('.nav-links');
+    hamburger.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+    });
+
+    // Mock search functionality
+    const searchBtn = document.getElementById('search-btn');
+    const searchResults = document.getElementById('search-results');
+    const resultsContainer = document.getElementById('results-container');
+    const mockData = [{
+        title: 'ပုဂံ ခရီးစဉ်',
+        location: 'မန္တလေး',
+        price: '၂၅၀,၀၀၀ ကျပ်'
+      },
+      {
+        title: 'ငပလီ ကမ်းခြေ',
+        location: 'ရခိုင်',
+        price: '၄၀၀,၀၀၀ ကျပ်'
+      },
+      {
+        title: 'အင်းလေး ကန်',
+        location: 'ရှမ်း',
+        price: '၃၀၀,၀၀၀ ကျပ်'
+      }
+    ];
+
+    searchBtn.addEventListener('click', () => {
+      const destination = document.getElementById('destination').value.toLowerCase();
+      resultsContainer.innerHTML = '';
+      const filtered = mockData.filter(item => item.title.toLowerCase().includes(destination));
+      if (filtered.length > 0) {
+        filtered.forEach(item => {
+          const card = document.createElement('div');
+          card.classList.add('result-card');
+          card.innerHTML = `<h3>${item.title}</h3><p>နေရာ: ${item.location}</p><p>စျေး: ${item.price}</p>`;
+          resultsContainer.appendChild(card);
+        });
+      } else {
+        resultsContainer.innerHTML = '<p>ရှာဖွေမှုအတွက် ရလဒ်မရှိပါ။</p>';
+      }
+      searchResults.style.display = 'block';
+      searchResults.scrollIntoView({
+        behavior: 'smooth'
+      });
+    });
+
+    // Prevent form submissions (mock)
+    document.querySelector('.contact-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      alert('မက်ဆေ့ချ် ပို့ပြီးပါပြီ။ ကျေးဇူးတင်ပါတယ်။');
+    });
+
+    document.querySelector('.newsletter form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      alert('စာရင်းသွင်းပြီးပါပြီ။ ကျေးဇူးတင်ပါတယ်။');
+    });
+  </script>
+</body>
+
+</html>
